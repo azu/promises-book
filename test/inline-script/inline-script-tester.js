@@ -1,8 +1,8 @@
 "use strict";
-const Q = require("q");
-const FS = require("q-io/fs");
-const esprima = require("esprima");
+const fs = require("fs");
 const pather = require("path");
+const esprima = require("esprima");
+const { globbySync } = require("globby");
 // http://www.regexr.com/38t47
 const inlineCodeReg = /\[source.*?javascript\]\n[\s\S]*?----([\s\S]*?)----/gm;
 const includeCodeReg = /include::/;
@@ -42,47 +42,27 @@ function parseContents(content, filePath) {
     }
 }
 
-function printResults(results) {
-    results.forEach((errors) => {
-        errors.forEach((error) => {
-            console.error(">> filePath : " + pather.resolve(error.filePath) + "\n"
-                    + "----\n" + error.fileContent.trim() + "\n----\n",
-            error,
-            "\n\n"
-            );
-        });
+function printErrors(errors) {
+    errors.forEach((error) => {
+        console.error(">> filePath : " + error.filePath + "\n"
+                + "----\n" + error.fileContent.trim() + "\n----\n",
+        error,
+        "\n\n"
+        );
     });
 }
 
 module.exports.checkInlineScript = function checkInlineScript(rootPath) {
-    const asciidocPromises = FS.listTree(rootPath, (filePath, stat) => {
-        if (stat.isDirectory()) {
-            return false;
-        }
-        return pather.extname(filePath) === ".adoc";
+    const filePathList = globbySync("**/*.adoc", {
+        cwd: rootPath,
+        absolute: true,
+        ignore: ["**/node_modules/**", "vendor/**"]
     });
-
-    return asciidocPromises.then((filePathList) => {
-        const promises = filePathList.map((filePath) => {
-            return FS.read(filePath)
-                .then(pickupContent)
-                .then((contents) => {
-                    return contents.map((content) => {
-                        return parseContents(content, filePath);
-                    }).filter((error) => {
-                        return error != null && error instanceof Error;
-                    });
-                });
-        });
-        return Q.all(promises).then((results) => {
-            const filteredResults = results.filter((errors) => {
-                return Array.isArray(errors) && errors.length > 0;
-            });
-
-            if (filteredResults.length > 0) {
-                printResults(filteredResults);
-                return Q.reject("Found parse error count :" + filteredResults.length);
-            }
-        });
+    const errors = filePathList.flatMap((filePath) => {
+        return pickupContent(fs.readFileSync(filePath, "utf-8"))
+            .map((content) => parseContents(content, filePath))
+            .filter((error) => error instanceof Error);
     });
+    printErrors(errors);
+    return errors;
 };
