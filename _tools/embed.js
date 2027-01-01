@@ -16,7 +16,7 @@ function formatCode(code) {
 // Ch*/src/foo.js -> Ch*/embed/embed-foo.js
 // Ch*/src/dir/foo.js -> Ch*/embed/embed-foo.js
 function getEmbedPath(filePath) {
-    const [chapterDir] = filePath.split("/");
+    const [chapterDir] = filePath.split(path.sep);
     return path.join(rootDir, chapterDir, "embed", `embed-${path.basename(filePath)}`);
 }
 
