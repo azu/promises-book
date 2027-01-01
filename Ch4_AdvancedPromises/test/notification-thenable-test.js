@@ -3,7 +3,7 @@
  * LICENSE : MIT
  */
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const notifyMessageAsThenable = require("../src/notifications/notification-thenable").notifyMessageAsThenable;
 const MockNotification = require("./mock/mock-notification").MockNotification;
 describe("notification-thenable", () => {

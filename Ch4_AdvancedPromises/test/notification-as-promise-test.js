@@ -3,7 +3,7 @@
  * LICENSE : MIT
  */
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const notifyMessage = require("../src/notifications/notification-as-promise").notifyMessageAsPromise;
 const MockNotification = require("./mock/mock-notification").MockNotification;
 describe("notification-as-promise", () => {

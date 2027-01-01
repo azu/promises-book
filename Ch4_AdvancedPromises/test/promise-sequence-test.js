@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const sequence = require("../lib/promise-sequence").sequenceTasks;
 describe("promise-sequence", () => {
     it("should sequence tasks", () => {

@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const timeoutPromise = require("../lib/timeoutPromise").timeoutPromise;
 const TimeoutError = require("../lib/TimeoutError").TimeoutError;
 describe("timeoutPromise", () => {

@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("fs");
 const pather = require("path");
-const esprima = require("esprima");
+const vm = require("vm");
 const { globbySync } = require("globby");
 // http://www.regexr.com/38t47
 const inlineCodeReg = /\[source.*?javascript\]\n[\s\S]*?----([\s\S]*?)----/gm;
@@ -34,7 +34,8 @@ function parseContents(content, filePath) {
         return;
     }
     try {
-        esprima.parse(content);
+        // 実行はせずに構文だけをチェックする
+        new vm.Script(content);
     } catch (error) {
         error.filePath = filePath;
         error.fileContent = content;

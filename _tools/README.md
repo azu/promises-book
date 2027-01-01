@@ -29,19 +29,3 @@ asciidoctor + fopubのラッパ
 
 - package.jsonのバージョンを文字列で取るだけ
 - asciidoctorの変数で渡してhtmlやpdfにバージョンを埋め込んでる
-
-## deploy-gh-pages.sh
-
-gh-pagesへコミット
-
-## cli-inject-meta.js
-
-preview-html用なのでもう使ってない
-
-## cli-rel-to-abs.js
-
-preview-html用なのでもう使ってない
-
-## deploy-preview-html.sh
-
-preview-htmlブランチにpush

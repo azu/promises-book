@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const addDelay = require("../src/promise-resolve-use").addDelay;
 describe("addDelay", () => {
     context("when passing non promise object", () => {

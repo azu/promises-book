@@ -3,7 +3,7 @@
  * LICENSE : MIT
  */
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 describe("promise-race-other", () => {
     it("should call both promise", (done) => {
         let count = 0;

@@ -10,11 +10,8 @@ const rootDir = path.join(__dirname, "..");
 const patterns = ["Ch*/src/**/*.js", "Ch*/lib/*.js", "Ch3_Testing/test/*.js"];
 
 function formatCode(code) {
-    // power-assert -> assert
     // strict use strict
-    return code
-        .replace(/require\(["']power-assert["']\)/g, "require(\"assert\")")
-        .replace(/["']use strict["'];?\n/g, "");
+    return code.replace(/["']use strict["'];?\n/g, "");
 }
 
 // Ch*/src/foo.js -> Ch*/embed/embed-foo.js
