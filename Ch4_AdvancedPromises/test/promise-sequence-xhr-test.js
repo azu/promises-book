@@ -1,11 +1,11 @@
 "use strict";
-const assert = require("power-assert");
-const sinon = require("sinon");
+const assert = require("assert");
+const { mock } = require("node:test");
 const xhr = require("../src/sequence/promise-sequence-xhr");
 describe("promise-sequence-xhr", () => {
     beforeEach(() => {
         let lock = true;
-        sinon.stub(xhr.request, "comment").callsFake(() => {
+        mock.method(xhr.request, "comment", () => {
             return new Promise((resolve) => {
                 setTimeout(() => {
                     lock = false;
@@ -13,7 +13,7 @@ describe("promise-sequence-xhr", () => {
                 }, 50);
             });
         });
-        sinon.stub(xhr.request, "people").callsFake(() => {
+        mock.method(xhr.request, "people", () => {
             return new Promise((resolve, reject) => {
                 if (!lock) {
                     resolve(2);
@@ -23,10 +23,8 @@ describe("promise-sequence-xhr", () => {
             });
         });
     });
-    afterEach((done) => {
-        xhr.request.comment.restore();
-        xhr.request.people.restore();
-        done();
+    afterEach(() => {
+        mock.restoreAll();
     });
     it("should passing result of request callback", () => {
         return shouldFulfilled(xhr.main()).then((value) => {

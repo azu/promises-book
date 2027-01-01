@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const timerPromisefy = require("../lib/timer-promisefy").timerPromisefy;
 
 function isPromise(obj) {

@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 describe("promise.then ", () => {
     it("should return new promise object", () => {
         const aPromise = new Promise((resolve) => {

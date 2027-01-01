@@ -165,7 +165,7 @@ Asciidoctorではリソースが欠損しててもエラーではなくWARNING�
 masterへマージされたものは、Travis CIで自動的にビルドして `gh-pages` ブランチにpushする。
 これによりmasterへのコミットやpull-requestsをマージしたら自動的に https://azu.github.io/promises-book/ にて見られるようにしていた。
 
-- https://github.com/azu/promises-book/blob/master/_tools/deploy-gh-pages.sh[promises-book/_tools/deploy-gh-pages.sh at master · azu/promises-book]
+- https://github.com/azu/promises-book/blob/79ed3dc75be633a94027e9a92b8d4545ba0a2aa6/_tools/deploy-gh-pages.sh[promises-book/_tools/deploy-gh-pages.sh · azu/promises-book]
 
 pull-requestsのコミットに対しては、そのコミットごとに `preview-html` ブランチに生成済みのHTMLがpushされる。
 
@@ -173,7 +173,7 @@ pushされた一時プレビュー用のURLをGitterに対して通知して、p
 
 image::img/preview-html.png[preview-html.png]
 
-- https://github.com/azu/promises-book/blob/master/_tools/deploy-preview-html.sh[promises-book/_tools/deploy-preview-html.sh at master · azu/promises-book]
+- https://github.com/azu/promises-book/blob/79ed3dc75be633a94027e9a92b8d4545ba0a2aa6/_tools/deploy-preview-html.sh[promises-book/_tools/deploy-preview-html.sh · azu/promises-book]
 
 === 依存関係の可視化
 

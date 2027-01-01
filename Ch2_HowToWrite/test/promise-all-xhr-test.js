@@ -3,18 +3,16 @@
  * LICENSE : MIT
  */
 "use strict";
-const assert = require("power-assert");
-const sinon = require("sinon");
+const assert = require("assert");
+const { mock } = require("node:test");
 const xhr = require("../src/promise-all-xhr");
 describe("promise-all-xhr", () => {
     beforeEach(() => {
-        sinon.stub(xhr.request, "comment").returns(Promise.resolve(1));
-        sinon.stub(xhr.request, "people").returns(Promise.resolve(2));
+        mock.method(xhr.request, "comment", () => Promise.resolve(1));
+        mock.method(xhr.request, "people", () => Promise.resolve(2));
     });
-    afterEach((done) => {
-        xhr.request.comment.restore();
-        xhr.request.people.restore();
-        done();
+    afterEach(() => {
+        mock.restoreAll();
     });
     it("should passing result of request callback", () => {
         return shouldFulfilled(xhr.main()).then((value) => {

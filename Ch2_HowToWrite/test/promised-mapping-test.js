@@ -3,7 +3,7 @@
  * LICENSE : MIT
  */
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const promisedMapping = require("../experiments/promised-mapping");
 describe("#promisedMapping", () => {
     context("When passing []", () => {

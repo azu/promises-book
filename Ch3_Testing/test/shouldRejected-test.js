@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const shouldRejected = require("../lib/shouldRejected").shouldRejected;
 it("should be rejected", () => {
     const promise = Promise.reject(new Error("human error"));
