@@ -26,3 +26,23 @@ Promise.reject(new Error("BOOM!")).catch((error) => {
 
 <<Promise.resolve, `Promise.resolve(value)`>> との違いは resolveではなくrejectが呼ばれるという点で、
 テストコードやデバッグ、一貫性を保つために利用する機会などがあるかもしれません。
+
+
+=== Promise.rejectにErrorオブジェクトを渡すメリット
+
+`Promise.reject()` には文字列も渡せますが、`Error` オブジェクトを渡しておくと、エラーの原因を調べるときに便利です。
+
+文字列を渡すと、`catch` で受け取るのもその文字列です。
+一方、`Error` オブジェクトの `stack` プロパティからは、多くの場合、エラーが作成されたときの関数の呼び出し履歴（スタックトレース）を取得できます。
+
+[role="executable"]
+[source,javascript]
+----
+include::src/promise-reject.js[tag=example]
+
+loadUser().catch((error) => {
+    console.error(error.stack);
+});
+----
+
+この例では、スタックトレースから `loadUser` 関数内のどの行でエラーが作成されたかを確認できます。
