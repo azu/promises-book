@@ -1,8 +1,16 @@
 # ツール
 
-## setup-git.sh
+## build-assets.js
 
-travisのgit config
+サイトで読み込むJavaScriptとCSSを生成する(`pnpm run build`)
+
+## embed.js
+
+本文からincludeするサンプルコードを`Ch*/embed/`に生成する(`pnpm run embed`)
+
+## lint-html.js
+
+`index.html`の内部リンクと、本文に直接書かれたサンプルコードの構文をチェックする(`pnpm run lint-html`)
 
 ## build.sh
 

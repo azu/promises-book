@@ -14,7 +14,7 @@
   ## (optional) Settings for Netlify Dev
   ## https://github.com/netlify/netlify-dev-plugin#project-detection
   #[dev] 
-  #  command = "yarn start" # Command to start your dev server
+  #  command = "pnpm start" # Command to start your dev server
   #  port = 3000 # Port that the dev server will be listening on
   #  publish = "dist" # Folder with the static content for _redirect file
   
