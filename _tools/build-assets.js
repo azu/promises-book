@@ -3,8 +3,7 @@
 // サイトで読み込むJavaScriptとCSSを public/{js,css}/build/ に生成する
 const fs = require("node:fs");
 const path = require("node:path");
-const { pipeline } = require("node:stream/promises");
-const browserify = require("browserify");
+const esbuild = require("esbuild");
 
 const rootDir = path.join(__dirname, "..");
 const cssFiles = [
@@ -20,17 +19,17 @@ function buildCSS() {
     fs.writeFileSync(path.join(destDir, "all.css"), contents.join("\n"));
 }
 
-async function buildJS() {
-    const destDir = path.join(rootDir, "public/js/build");
-    fs.mkdirSync(destDir, { recursive: true });
-    await pipeline(
-        browserify(path.join(rootDir, "public/js/index.js")).bundle(),
-        fs.createWriteStream(path.join(destDir, "app.js"))
-    );
+function buildJS() {
+    esbuild.buildSync({
+        entryPoints: [path.join(rootDir, "public/js/index.js")],
+        outfile: path.join(rootDir, "public/js/build/app.js"),
+        bundle: true,
+        platform: "browser",
+        minify: true,
+        charset: "utf8",
+        logLevel: "warning"
+    });
 }
 
 buildCSS();
-buildJS().catch((error) => {
-    console.error(error);
-    process.exitCode = 1;
-});
+buildJS();
