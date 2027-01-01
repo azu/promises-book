@@ -19,6 +19,8 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           submodules: recursive # for _tools/fopub/
+      - name: setup pnpm
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
       - name: setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -34,7 +36,7 @@ jobs:
           java-version: '11'
       - uses: reitzig/actions-asciidoctor@c642db5eedd1d729bb8c92034770d0b2f769eda6 # v2.0.2
       - name: Install
-        run: yarn install --frozen-lockfile && bundle install --path vendor/bundle
+        run: pnpm install --frozen-lockfile && bundle install --path vendor/bundle
       - name: Build
         run: |
           make html

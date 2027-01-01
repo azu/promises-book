@@ -4,10 +4,10 @@ const sinon = require("sinon");
 const xhr = require("../src/multiple-xhr-callback");
 describe("multiple-xhr-callback", () => {
     beforeEach(() => {
-        sinon.stub(xhr.request, "comment", (callback) => {
+        sinon.stub(xhr.request, "comment").callsFake((callback) => {
             callback(null, 1);
         });
-        sinon.stub(xhr.request, "people", (callback) => {
+        sinon.stub(xhr.request, "people").callsFake((callback) => {
             callback(null, 2);
         });
     });
