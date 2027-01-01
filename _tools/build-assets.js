@@ -3,7 +3,7 @@
 // サイトで読み込むJavaScriptとCSSを public/{js,css}/build/ に生成する
 const fs = require("node:fs");
 const path = require("node:path");
-const esbuild = require("esbuild");
+const { build } = require("rolldown");
 
 const rootDir = path.join(__dirname, "..");
 const cssFiles = [
@@ -19,18 +19,23 @@ function buildCSS() {
     fs.writeFileSync(path.join(destDir, "all.css"), contents.join("\n"));
 }
 
-function buildJS() {
-    esbuild.buildSync({
-        entryPoints: [path.join(rootDir, "public/js/index.js")],
-        outfile: path.join(rootDir, "public/js/build/app.js"),
-        bundle: true,
+async function buildJS() {
+    await build({
+        input: path.join(rootDir, "public/js/index.js"),
         platform: "browser",
-        target: "es2015", // 推奨ブラウザはES2015以降
-        minify: true,
-        charset: "utf8",
-        logLevel: "warning"
+        transform: {
+            target: "es2015" // 推奨ブラウザはES2015以降
+        },
+        output: {
+            file: path.join(rootDir, "public/js/build/app.js"),
+            format: "iife",
+            minify: true
+        }
     });
 }
 
 buildCSS();
-buildJS();
+buildJS().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+});
