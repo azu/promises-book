@@ -4,7 +4,7 @@
 <article xmlns="http://docbook.org/ns/docbook" xmlns:xl="http://www.w3.org/1999/xlink" version="5.0" xml:lang="en">
 <info>
 <title>JavaScript Promiseの本</title>
-<date>2025-06-23</date>
+<date>2027-01-01</date>
 <author>
 <personname>
 <firstname>azu</firstname>
@@ -494,7 +494,7 @@ resolveにはresponseの値のみをいれるだけで問題ありません。</
 </section>
 <section xml:id="_promiseオブジェクトに処理を書く">
 <title>promiseオブジェクトに処理を書く</title>
-<simpara>先ほどの作成したpromiseオブジェクトを返す関数を実際に使ってみましょう。</simpara>
+<simpara>先ほど作成したpromiseオブジェクトを返す関数を実際に使ってみましょう。</simpara>
 <programlisting language="javascript" linenumbering="unnumbered">fetchURL("https://httpbin.org/get"); // =&gt; promiseオブジェクトが返ってくる</programlisting>
 <simpara><link linkend="promises-overview">Promises Overview</link> でも簡単に紹介したようにpromiseオブジェクトは幾つかインスタンスメソッドを持っており、
 これを使いpromiseオブジェクトの状態に応じて一度だけ呼ばれるコールバックとなる関数を登録します。</simpara>
@@ -534,7 +534,7 @@ fetchURL(URL).then((value) =&gt; { <co xml:id="CO4-1"/>
 <simpara>このままでは通信エラーが起きた場合などに何も処理がされないため、
 今度は、<literal>fetchURL</literal> で何らかの問題があってエラーが起きた場合の処理を書いてみましょう。</simpara>
 <simpara>この場合の <emphasis>エラーが起きた</emphasis> というのは、
-rejectされたことより <emphasis>promiseオブジェクトがRejectedの状態になった</emphasis> 時ということですね。</simpara>
+rejectされたことにより <emphasis>promiseオブジェクトがRejectedの状態になった</emphasis> 時ということですね。</simpara>
 <simpara><emphasis role="strong">reject</emphasis>された時の処理は、<link linkend="promise.then"><literal>.then</literal> の第二引数</link> または <link linkend="promise.catch"><literal>.catch</literal></link> メソッドに呼びたい関数を渡すことで行えます。</simpara>
 <simpara>先ほどのソースにrejectされた場合の処理を追加してみましょう。</simpara>
 <programlisting language="javascript" linenumbering="unnumbered">const URL = "https://httpbin.org/status/500"; <co xml:id="CO5-1"/>
@@ -710,7 +710,7 @@ outer promise // 2
 <simpara>しかし、Promiseでは <literal>promise.then</literal> で登録する段階でpromiseの状態が決まっていても、
 そこで登録したコールバック関数は非同期で呼び出される仕様になっています。</simpara>
 <simpara>そのため、<literal>&lt;2&gt;</literal> が先に呼び出されて、最後に <literal>&lt;3&gt;</literal> のコールバック関数が呼ばれています。</simpara>
-<simpara>なぜ、同期的に呼び出せるのにわざわざ非同期的に呼び出しているでしょうか?</simpara>
+<simpara>なぜ、同期的に呼び出せるのにわざわざ非同期的に呼び出しているのでしょうか?</simpara>
 <section xml:id="_同期と非同期の混在の問題">
 <title>同期と非同期の混在の問題</title>
 <simpara>これはPromise以外でも適用できるため、もう少し一般的な問題として考えてみましょう。</simpara>
@@ -1122,7 +1122,7 @@ promise.then(undefined, (error) =&gt; {
 </section>
 <section xml:id="ch2-promise-finally">
 <title>Promise#finally</title>
-<simpara>ECMAScript 2018からpromise chainの最後に処理を実行する <literal>Promise#finally</literal> メソッド追加されました。</simpara>
+<simpara>ECMAScript 2018からpromise chainの最後に処理を実行する <literal>Promise#finally</literal> メソッドが追加されました。</simpara>
 <simpara><literal>Promise#finally</literal> メソッドは成功時、失敗時どちらの場合でも呼び出すコールバック関数を登録できます。
 <literal>try&#8230;&#8203;catch&#8230;&#8203;finally</literal> 構文の <literal>finally</literal> 節と同様の役割をもつメソッドです。</simpara>
 <simpara>次のコードのように、 <literal>Promise#finally</literal> メソッドで登録したコールバック関数は、promiseオブジェクトが <emphasis role="strong">resolve</emphasis>(成功) / <emphasis role="strong">reject</emphasis>(失敗) どちらの場合でも呼ばれます。</simpara>
@@ -1937,7 +1937,7 @@ Promiseがそれをキャッチしてしまい、テストフレームワーク�
 <simpara>これでようやく<link linkend="callback-style-test">コールバックスタイルのテスト</link>と同等のPromiseのテストを書くことができました。</simpara>
 <simpara>しかし、<literal>assert</literal> が失敗した時のために <literal>.then(done, done);</literal> というものを付ける必要があります。
 Promiseのテストを書くときにつけ忘れてしまうと終わらないテストができ上がってしまう場合があることに気をつけましょう。</simpara>
-<simpara>次に、最初にmochaを使う理由に上げた"Promisesのテスト"のサポートがどのような機能であるか学んでいきましょう。</simpara>
+<simpara>次に、最初にmochaを使う理由に挙げた"Promisesのテスト"のサポートがどのような機能であるか学んでいきましょう。</simpara>
 </section>
 </section>
 <section xml:id="mocha-promise">
@@ -4589,7 +4589,7 @@ doAsync().then((value) =&gt; {
     console.log(value); // =&gt; "値"
 });</programlisting>
 <simpara>またAsync Function内では<literal>await</literal>式というPromiseの非同期処理が完了するまで待つ構文が利用できます。
-<literal>await</literal>式を使うことで非同期処理を同期処理のように扱えるため、Promiseチェーンで実現していた処理の流れを読みやすくかけます。</simpara>
+<literal>await</literal>式を使うことで非同期処理を同期処理のように扱えるため、Promiseチェーンで実現していた処理の流れを読みやすく書けます。</simpara>
 <simpara>Async Functionと<literal>await</literal>式の大まかな動きをイメージするために、まずはPromise APIで書いたものと比較してみます。</simpara>
 <simpara>ここでは、XHRの現代的なバージョンである <link xl:href="https://developer.mozilla.org/ja/docs/Web/API/Fetch_API">Fetch API</link> を使います。Fetch APIは指定したURLのリソースを読み書きでき、デフォルトでES Promisesに対応しています。</simpara>
 <simpara>次のサンプルコードでは、<literal><link xl:href="https://azu.github.io/promises-book/json/book.json">https://azu.github.io/promises-book/json/book.json</link></literal>というURLからJSONデータを取得して、<literal>title</literal>プロパティを取り出す<literal>getBookTitle</literal>関数を実装していきます。</simpara>
@@ -4858,7 +4858,7 @@ dummyFetch("/not_found").then((response) =&gt; {
 }, (error) =&gt; {
     console.log(error.message); // =&gt; "NOT FOUND"
 });</programlisting>
-<simpara>この<literal>dymmyFetch</literal>関数を使い、複数のリソースを順番に取得する<literal>fetchResources</literal>関数を実装していきます。
+<simpara>この<literal>dummyFetch</literal>関数を使い、複数のリソースを順番に取得する<literal>fetchResources</literal>関数を実装していきます。
 <literal>fetchResources</literal>関数は、配列で複数のリソースへのパスを受け取り、取得したリソースの中身(<literal>body</literal>)を配列として返すことにします。</simpara>
 <simpara>まずは、Promise APIのみを使って<literal>fetchResources</literal>関数を実装してみましょう。
 Promise APIでは、<literal>Array#reduce</literal>メソッドを使った逐次処理を実装することで、複数の非同期処理を順番に実行できます。
@@ -4923,7 +4923,7 @@ const resources = ["/resource/A", "/resource/B"];
 fetchResources(resources).then((results) =&gt; {
     console.log(results); // =&gt; ["Response body of /resource/A", "Response body of /resource/B"]
 });</programlisting>
-<simpara>Promise APIのみで<literal>fetchResources</literal>関数書いた場合は、コールバックの中で処理するためややこしい見た目になりがちです。
+<simpara>Promise APIのみで<literal>fetchResources</literal>関数を書いた場合は、コールバックの中で処理するためややこしい見た目になりがちです。
 一方で、Async Functionと<literal>await</literal>式を使った場合は、非同期処理での取得と追加を順番に行うだけとなりネストがなく見た目はシンプルです。</simpara>
 <section xml:id="await-in-async-function">
 <title><literal>await</literal>式はAsync Functionの中でのみ利用可能</title>
@@ -5034,7 +5034,7 @@ fetchResources(resources).then((results) =&gt; {
     console.log(results); // =&gt; []
 });</programlisting>
 <simpara>この問題を解決する方法として、先ほどのようにコールバック関数を使わずにforループを使う方法があります。
-また、リソースを順番が重要ではない場合は、<literal>Promise.all</literal>メソッドを使い、複数の非同期処理を1つのPromiseとしてまとめる方法があります。</simpara>
+また、リソースの取得順が重要ではない場合は、<literal>Promise.all</literal>メソッドを使い、複数の非同期処理を1つのPromiseとしてまとめる方法があります。</simpara>
 </section>
 <section xml:id="relationship-promise-async-function">
 <title>PromiseとAsync Functionを組み合わせる</title>

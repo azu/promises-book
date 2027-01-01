@@ -3057,7 +3057,7 @@ resolveにはresponseの値のみをいれるだけで問題ありません。</
 <div class="sect3">
 <h4 id="_promiseオブジェクトに処理を書く">1.3.2. promiseオブジェクトに処理を書く</h4>
 <div class="paragraph">
-<p>先ほどの作成したpromiseオブジェクトを返す関数を実際に使ってみましょう。</p>
+<p>先ほど作成したpromiseオブジェクトを返す関数を実際に使ってみましょう。</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3123,7 +3123,7 @@ fetchURL(URL).then((value) =&gt; { <i class="conum" data-value="1"></i><b>(1)</b
 </div>
 <div class="paragraph">
 <p>この場合の <em>エラーが起きた</em> というのは、
-rejectされたことより <em>promiseオブジェクトがRejectedの状態になった</em> 時ということですね。</p>
+rejectされたことにより <em>promiseオブジェクトがRejectedの状態になった</em> 時ということですね。</p>
 </div>
 <div class="paragraph">
 <p><strong>reject</strong>された時の処理は、<a href="#promise.then"><code>.then</code> の第二引数</a> または <a href="#promise.catch"><code>.catch</code></a> メソッドに呼びたい関数を渡すことで行えます。</p>
@@ -3464,7 +3464,7 @@ outer promise // 2
 <p>そのため、<code>&lt;2&gt;</code> が先に呼び出されて、最後に <code>&lt;3&gt;</code> のコールバック関数が呼ばれています。</p>
 </div>
 <div class="paragraph">
-<p>なぜ、同期的に呼び出せるのにわざわざ非同期的に呼び出しているでしょうか?</p>
+<p>なぜ、同期的に呼び出せるのにわざわざ非同期的に呼び出しているのでしょうか?</p>
 </div>
 <div class="sect3">
 <h4 id="_同期と非同期の混在の問題">2.3.1. 同期と非同期の混在の問題</h4>
@@ -4034,7 +4034,7 @@ promise.then(<span class="predefined-constant">undefined</span>, (error) =&gt; {
 <div class="sect2">
 <h3 id="ch2-promise-finally">2.6. Promise#finally</h3>
 <div class="paragraph">
-<p>ECMAScript 2018からpromise chainの最後に処理を実行する <code>Promise#finally</code> メソッド追加されました。</p>
+<p>ECMAScript 2018からpromise chainの最後に処理を実行する <code>Promise#finally</code> メソッドが追加されました。</p>
 </div>
 <div class="paragraph">
 <p><code>Promise#finally</code> メソッドは成功時、失敗時どちらの場合でも呼び出すコールバック関数を登録できます。
@@ -5173,7 +5173,7 @@ Promiseがそれをキャッチしてしまい、テストフレームワーク�
 Promiseのテストを書くときにつけ忘れてしまうと終わらないテストができ上がってしまう場合があることに気をつけましょう。</p>
 </div>
 <div class="paragraph">
-<p>次に、最初にmochaを使う理由に上げた"Promisesのテスト"のサポートがどのような機能であるか学んでいきましょう。</p>
+<p>次に、最初にmochaを使う理由に挙げた"Promisesのテスト"のサポートがどのような機能であるか学んでいきましょう。</p>
 </div>
 </div>
 </div>
@@ -8950,7 +8950,7 @@ doAsync().then((value) =&gt; {
 </div>
 <div class="paragraph">
 <p>またAsync Function内では<code>await</code>式というPromiseの非同期処理が完了するまで待つ構文が利用できます。
-<code>await</code>式を使うことで非同期処理を同期処理のように扱えるため、Promiseチェーンで実現していた処理の流れを読みやすくかけます。</p>
+<code>await</code>式を使うことで非同期処理を同期処理のように扱えるため、Promiseチェーンで実現していた処理の流れを読みやすく書けます。</p>
 </div>
 <div class="paragraph">
 <p>Async Functionと<code>await</code>式の大まかな動きをイメージするために、まずはPromise APIで書いたものと比較してみます。</p>
@@ -9347,7 +9347,7 @@ dummyFetch(<span class="string"><span class="delimiter">&quot;</span><span class
 </div>
 </div>
 <div class="paragraph">
-<p>この<code>dymmyFetch</code>関数を使い、複数のリソースを順番に取得する<code>fetchResources</code>関数を実装していきます。
+<p>この<code>dummyFetch</code>関数を使い、複数のリソースを順番に取得する<code>fetchResources</code>関数を実装していきます。
 <code>fetchResources</code>関数は、配列で複数のリソースへのパスを受け取り、取得したリソースの中身(<code>body</code>)を配列として返すことにします。</p>
 </div>
 <div class="paragraph">
@@ -9428,7 +9428,7 @@ fetchResources(resources).then((results) =&gt; {
 </div>
 </div>
 <div class="paragraph">
-<p>Promise APIのみで<code>fetchResources</code>関数書いた場合は、コールバックの中で処理するためややこしい見た目になりがちです。
+<p>Promise APIのみで<code>fetchResources</code>関数を書いた場合は、コールバックの中で処理するためややこしい見た目になりがちです。
 一方で、Async Functionと<code>await</code>式を使った場合は、非同期処理での取得と追加を順番に行うだけとなりネストがなく見た目はシンプルです。</p>
 </div>
 <div class="sect3">
@@ -9583,7 +9583,7 @@ fetchResources(resources).then((results) =&gt; {
 </div>
 <div class="paragraph">
 <p>この問題を解決する方法として、先ほどのようにコールバック関数を使わずにforループを使う方法があります。
-また、リソースを順番が重要ではない場合は、<code>Promise.all</code>メソッドを使い、複数の非同期処理を1つのPromiseとしてまとめる方法があります。</p>
+また、リソースの取得順が重要ではない場合は、<code>Promise.all</code>メソッドを使い、複数の非同期処理を1つのPromiseとしてまとめる方法があります。</p>
 </div>
 </div>
 <div class="sect3">
@@ -10034,7 +10034,7 @@ ES Promisesの前身となったコミュニティベースの仕様であり、
 <div id="footer">
 <div id="footer-text">
 Version 2.0.0<br>
-Last updated 2025-06-23 14:41:43 UTC
+Last updated 2027-01-01 11:11:50 UTC
 </div>
 </div>
 </body>
