@@ -2,7 +2,6 @@
 const fs = require("fs");
 const pather = require("path");
 const vm = require("vm");
-const { globbySync } = require("globby");
 // http://www.regexr.com/38t47
 const inlineCodeReg = /\[source.*?javascript\]\n[\s\S]*?----([\s\S]*?)----/gm;
 const includeCodeReg = /include::/;
@@ -54,11 +53,10 @@ function printErrors(errors) {
 }
 
 module.exports.checkInlineScript = function checkInlineScript(rootPath) {
-    const filePathList = globbySync("**/*.adoc", {
+    const filePathList = fs.globSync("**/*.adoc", {
         cwd: rootPath,
-        absolute: true,
-        ignore: ["**/node_modules/**", "vendor/**"]
-    });
+        exclude: ["**/node_modules/**", "vendor/**"]
+    }).map((filePath) => pather.join(rootPath, filePath));
     const errors = filePathList.flatMap((filePath) => {
         return pickupContent(fs.readFileSync(filePath, "utf-8"))
             .map((content) => parseContents(content, filePath))
