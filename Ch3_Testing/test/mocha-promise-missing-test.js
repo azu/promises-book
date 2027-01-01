@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 describe("Promise Test", () => {
     function mayBeRejected() {
         return Promise.resolve();

@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const JSONPromise = require("../lib/json-promise").JSONPromise;
 describe("json-promise", () => {
     context("When json string", () => {

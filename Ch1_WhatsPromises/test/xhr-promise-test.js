@@ -1,4 +1,4 @@
-const assert = require("power-assert");
+const assert = require("assert");
 const fetchURL = require("../src/xhr-promise").fetchURL;
 const echoServer = require("../../test/echo-server");
 describe("#fetchURL", () => {

@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const fetchURL = require("../src/deferred/xhr-deferred").fetchURL;
 const echoServer = require("../../test/echo-server");
 

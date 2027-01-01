@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 describe("#badMain", () => {
     it("can't handling error", (done) => {
         require("../src/then-throw-error").badMain(() => {

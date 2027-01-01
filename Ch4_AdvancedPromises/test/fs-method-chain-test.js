@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const fs = require("node:fs");
 const File = require("../src/promise-chain/fs-method-chain");
 File.prototype.then = function(fn) {

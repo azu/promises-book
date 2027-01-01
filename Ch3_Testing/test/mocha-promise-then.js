@@ -3,7 +3,7 @@
  * LICENSE : MIT
  */
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 function failTest(value) {
     throw new Error(value);
 }

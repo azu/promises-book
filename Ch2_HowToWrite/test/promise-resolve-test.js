@@ -1,5 +1,5 @@
 "use strict";
-const assert = require("power-assert");
+const assert = require("assert");
 const promiseCast = require("../src/promise-resolve").promiseCast;
 describe("promise.resolve", () => {
     it("cast value to promise object", () => {
