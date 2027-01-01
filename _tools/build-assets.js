@@ -25,6 +25,7 @@ function buildJS() {
         outfile: path.join(rootDir, "public/js/build/app.js"),
         bundle: true,
         platform: "browser",
+        target: "es2015", // 推奨ブラウザはES2015以降
         minify: true,
         charset: "utf8",
         logLevel: "warning"
