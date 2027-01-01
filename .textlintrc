@@ -4,7 +4,9 @@
   ],
   "filters": {},
   "rules": {
-    "@textlint-ja/no-synonyms": true,
+    "@textlint-ja/no-synonyms": {
+      "allows": ["パーサー"]
+    },
     "prh": {
       "rulePaths": [
         "./prh.yml"
@@ -12,7 +14,7 @@
     },
     "eslint": {
       "severity" : "warning",
-      "configFile": "./markdown.eslintrc.js"
+      "configFile": "./markdown.eslint.config.js"
     }
   }
 }

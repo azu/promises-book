@@ -5,7 +5,7 @@ const xhr = require("../src/sequence/promise-reduce-xhr");
 describe("promise-reduce-chain", () => {
     beforeEach(() => {
         let lock = true;
-        sinon.stub(xhr.request, "comment", () => {
+        sinon.stub(xhr.request, "comment").callsFake(() => {
             return new Promise((resolve) => {
                 setTimeout(() => {
                     lock = false;
@@ -13,7 +13,7 @@ describe("promise-reduce-chain", () => {
                 }, 50);
             });
         });
-        sinon.stub(xhr.request, "people", () => {
+        sinon.stub(xhr.request, "people").callsFake(() => {
             return new Promise((resolve, reject) => {
                 if (!lock) {
                     resolve(2);

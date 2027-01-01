@@ -30,7 +30,7 @@ This book has been released in :
 
 ``` sh
 bundle install --path vendor/bundle
-yarn install
+pnpm install
 make html
 open index.html
 ```
