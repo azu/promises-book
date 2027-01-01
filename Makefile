@@ -37,8 +37,5 @@ pdf-note:
 	@./_tools/build_pdf.sh javascript-promise-omake.xml
 	@echo "Done!"
 
-deploy:
-	@./_tools/deploy-gh-pages.sh
-
 clean:
 	@rm -f {OUTPUT_FILE} javascript-promise-*.pdf javascript-promise-*.xml
