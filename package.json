@@ -31,7 +31,6 @@
   "dependencies": {
     "codemirror": "^5.46.0",
     "codemirror-console-ui": "^2.0.5",
-    "core-js-pure": "^3.2.1",
     "w3c-xmlhttprequest": "^3.0.4",
     "ypromise": "^0.3.0"
   },
