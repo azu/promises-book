@@ -1,7 +1,6 @@
 import { test } from "@power-doctest/tester";
 import { parse } from "@power-doctest/asciidoctor";
-import { globbySync } from "globby";
-import { readFileSync } from "fs";
+import { globSync, readFileSync } from "fs";
 import { join, dirname, sep } from "path";
 // = の段落が順番でないため do not support nested sections が発生する問題を回避する
 // ダミー文字列に書き換える
@@ -14,10 +13,8 @@ const replaceDummyHeader = (content) => {
 };
 describe("doctest:adoc", () => {
     const projectDir = join(import.meta.dirname, "..");
-    const files = globbySync([
-        `${join(projectDir, "Ch5_AsyncFunction")}/**/*.adoc`,
-        `!**/node_modules{,/**}`,
-    ]);
+    const files = globSync("Ch5_AsyncFunction/**/*.adoc", { cwd: projectDir })
+        .map(filePath => join(projectDir, filePath));
     files.forEach(filePath => {
         const normalizeFilePath = filePath.replace(projectDir, "");
         describe(`${normalizeFilePath}`, () => {
